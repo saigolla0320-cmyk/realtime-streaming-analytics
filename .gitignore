@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# spark checkpoint dirs
+checkpoint/
+spark-warehouse/
+*.crc
+
+# local data dumps
+data/
+*.log
+
+.env
+.DS_Store
+.idea/
+.vscode/
