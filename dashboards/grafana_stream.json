@@ -1,0 +1,65 @@
+{
+  "dashboard": {
+    "title": "E-commerce Stream — Live",
+    "timezone": "browser",
+    "refresh": "10s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Events processed / sec",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [
+          {"expr": "rate(ecommerce_stream_events_processed_total[1m])", "legendFormat": "{{event_type}}"}
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Consumer lag",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "steps": [
+                {"color": "green", "value": null},
+                {"color": "yellow", "value": 10000},
+                {"color": "red", "value": 50000}
+              ]
+            }
+          }
+        },
+        "targets": [
+          {"expr": "ecommerce_stream_consumer_lag", "legendFormat": "lag"}
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Revenue (1m window)",
+        "type": "stat",
+        "gridPos": {"h": 8, "w": 8, "x": 0, "y": 8},
+        "targets": [
+          {"expr": "sum(ecommerce_stream_window_revenue)", "legendFormat": "revenue"}
+        ]
+      },
+      {
+        "id": 4,
+        "title": "DLQ rate",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 8, "x": 8, "y": 8},
+        "targets": [
+          {"expr": "rate(ecommerce_stream_dlq_total[5m])", "legendFormat": "bad events/sec"}
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Processing latency p95",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 8, "x": 16, "y": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.95, ecommerce_stream_processing_ms)", "legendFormat": "p95 ms"}
+        ]
+      }
+    ]
+  }
+}

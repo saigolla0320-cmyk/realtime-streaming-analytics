@@ -1,0 +1,38 @@
+groups:
+  - name: streaming_pipeline
+    rules:
+      - alert: ConsumerLagHigh
+        expr: ecommerce_stream_consumer_lag > 10000
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer lag is high ({{ $value }} messages)"
+          description: "The events consumer has been lagging >10k messages for 2 min. It's not keeping up with the producer rate."
+
+      - alert: ConsumerLagCritical
+        expr: ecommerce_stream_consumer_lag > 50000
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Consumer lag critical ({{ $value }} messages)"
+          description: "Lag past 50k. Pipeline is badly backed up - scale consumers or check for a stuck partition."
+
+      - alert: NoEventsFlowing
+        expr: rate(ecommerce_stream_events_processed_total[5m]) == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No events processed in 5 min"
+          description: "Either the producer died or the consumer is stuck. Check both."
+
+      - alert: DLQGrowing
+        expr: rate(ecommerce_stream_dlq_total[10m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Dead letter queue filling up"
+          description: "More than 5 bad events/sec hitting the DLQ. Probably a schema change upstream."
